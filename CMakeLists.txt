@@ -15,7 +15,7 @@ ament_auto_find_build_dependencies()
 find_package(PCL REQUIRED COMPONENTS common io filters surface)
 find_package(Ceres REQUIRED)
 find_package(GTSAM REQUIRED)
-find_package(OpenCV REQUIRED)
+find_package(OpenCV REQUIRED COMPONENTS core imgproc imgcodecs highgui)
 find_package(Boost REQUIRED CONFIG COMPONENTS filesystem program_options date_time)
 find_package(Iridescence REQUIRED)
 
