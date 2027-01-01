@@ -2,7 +2,6 @@ cmake_minimum_required(VERSION 3.16)
 project(direct_visual_lidar_calibration)
 
 add_compile_options(-std=c++17)
-set(CMAKE_MODULE_PATH ${CMAKE_MODULE_PATH} "${CMAKE_CURRENT_LIST_DIR}/cmake")
 
 if(NOT CMAKE_BUILD_TYPE AND NOT CMAKE_CONFIGURATION_TYPES)
   set(CMAKE_BUILD_TYPE "RelWithDebInfo" CACHE STRING "Choose the type of build." FORCE)
@@ -13,11 +12,11 @@ find_package(ament_cmake_auto REQUIRED)
 find_package(ament_cmake_python REQUIRED)
 ament_auto_find_build_dependencies()
 
-find_package(PCL REQUIRED)
+find_package(PCL REQUIRED COMPONENTS common io filters surface)
 find_package(Ceres REQUIRED)
 find_package(GTSAM REQUIRED)
 find_package(OpenCV REQUIRED)
-find_package(Boost REQUIRED COMPONENTS filesystem program_options date_time)
+find_package(Boost REQUIRED CONFIG COMPONENTS filesystem program_options date_time)
 find_package(Iridescence REQUIRED)
 
 find_package(OpenMP)
@@ -60,7 +59,9 @@ target_include_directories(direct_visual_lidar_calibration PUBLIC
 )
 target_link_libraries(direct_visual_lidar_calibration
   fmt
-  ${Boost_LIBRARIES}
+  Boost::filesystem
+  Boost::program_options
+  Boost::date_time
   ${PCL_LIBRARIES}
   ${CERES_LIBRARIES}
   ${OpenCV_LIBRARIES}
