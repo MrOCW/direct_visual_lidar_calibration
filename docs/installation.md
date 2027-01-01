@@ -3,12 +3,9 @@
 !!!note
     We provide docker images so that the user can do calibration without installation: [Docker images](docker.md)
 
-!!!warn
-    On Ubuntu 20.04, [install a newer cmake](https://apt.kitware.com/).
-
 ## Dependencies
 
-- [ROS1/ROS2](https://www.ros.org/)
+- [ROS 2 (Jazzy / Lyrical)](https://www.ros.org/)
 - [PCL](https://pointclouds.org/)
 - [OpenCV](https://opencv.org/)
 - [GTSAM](https://gtsam.org/)
@@ -67,14 +64,7 @@ source ~/.bashrc
 ## Build direct_visual_lidar_calibration
 
 ```bash
-# ROS1
-cd ~/catkin_ws/src
-git clone https://github.com/koide3/direct_visual_lidar_calibration.git --recursive
-cd .. && catkin_make
-```
-
-```bash
-# ROS2
+# ROS 2 (Jazzy / Lyrical)
 cd ~/ros2_ws/src
 git clone https://github.com/koide3/direct_visual_lidar_calibration.git --recursive
 cd .. && colcon build

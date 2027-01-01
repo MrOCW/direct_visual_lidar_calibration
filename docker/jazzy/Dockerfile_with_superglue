@@ -22,7 +22,7 @@ COPY . /root/ros2_ws/src/direct_visual_lidar_calibration
 WORKDIR /root/ros2_ws
 
 RUN apt-fast update && \
-  rosdep install -i --from-paths src --simulate | \
+  rosdep install -i --from-paths src --skip-keys="gtsam libceres-dev" --simulate | \
   sed '1d' | sed 's/apt-get install//' | sed 's/ //g' > /tmp/depends && \
   xargs apt-fast install --no-install-recommends -y < /tmp/depends && \
   apt-fast clean && \
