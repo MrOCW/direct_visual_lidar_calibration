@@ -8,9 +8,14 @@ if(NOT CMAKE_BUILD_TYPE AND NOT CMAKE_CONFIGURATION_TYPES)
   set_property(CACHE CMAKE_BUILD_TYPE PROPERTY STRINGS "Debug" "Release" "MinSizeRel" "RelWithDebInfo")
 endif()
 
-find_package(ament_cmake_auto REQUIRED)
+find_package(ament_cmake REQUIRED)
 find_package(ament_cmake_python REQUIRED)
-ament_auto_find_build_dependencies()
+find_package(rclcpp REQUIRED)
+find_package(rosbag2_cpp REQUIRED)
+find_package(rosbag2_storage REQUIRED)
+find_package(cv_bridge REQUIRED)
+find_package(sensor_msgs REQUIRED)
+find_package(fmt REQUIRED)
 
 find_package(PCL REQUIRED COMPONENTS common io filters surface)
 find_package(Ceres REQUIRED)
@@ -58,24 +63,32 @@ target_include_directories(direct_visual_lidar_calibration PUBLIC
   ${OpenCV_INCLUDE_DIRS}
 )
 target_link_libraries(direct_visual_lidar_calibration
-  fmt
+  fmt::fmt
   Boost::filesystem
   Boost::program_options
   Boost::date_time
   ${PCL_LIBRARIES}
   ${CERES_LIBRARIES}
-  ${OpenCV_LIBRARIES}
+  opencv_core
+  opencv_imgproc
+  opencv_imgcodecs
+  opencv_highgui
   Iridescence::Iridescence
   gtsam
 )
 
 
 # preprocess
-ament_auto_add_executable(preprocess
+add_executable(preprocess
   src/preprocess_ros2.cpp
 )
 target_link_libraries(preprocess
   direct_visual_lidar_calibration
+  rclcpp::rclcpp
+  rosbag2_cpp::rosbag2_cpp
+  rosbag2_storage::rosbag2_storage
+  cv_bridge::cv_bridge
+  ${sensor_msgs_TARGETS}
 )
 
 # preprocess_map
@@ -125,6 +138,7 @@ install(
 
 install(
   TARGETS
+  preprocess
   preprocess_map
   initial_guess_manual
   initial_guess_auto
@@ -137,4 +151,4 @@ install(
 ament_python_install_package(${PROJECT_NAME})
 install(PROGRAMS scripts/find_matches_superglue.py DESTINATION lib/${PROJECT_NAME})
 ament_export_libraries(direct_visual_lidar_calibration)
-ament_auto_package()
+ament_package()
